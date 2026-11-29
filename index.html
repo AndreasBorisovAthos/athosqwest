@@ -714,13 +714,46 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 
 
-              <!-- STORM WIDGET - НАД ОТЗЫВАМИ - СТРОКА 717 -->
-<div id="afon-storm-mini" style="max-width:800px;margin:24px auto;padding:16px 18px;border-radius:14px;background:#fff8e6;border:2px solid #e8a317;text-align:center;font-family:system-ui;color:#3a2f2a;">
-  <div style="font-size:11px;font-weight:600;opacity:.7">⚓ LIVE • Афонский залив 40.25N 24.3E</div>
-  <div style="margin:8px 0;font-size:17px;font-weight:700"><span id="afon-wind">Загрузка...</span> • <span id="afon-bft"></span></div>
-  <div><span id="afon-badge" style="padding:5px 14px;border-radius:20px;background:#999;color:#fff;font-size:13px;font-weight:700">Проверка...</span></div>
+              <!-- STORM WIDGET LIVE 40.25N 24.3E - ВСТАВИТЬ НАД ОТЗЫВАМИ СТРОКА 717 -->
+<div id="afon-storm-mini" style="max-width:800px;margin:24px auto;padding:16px 18px;border-radius:14px;background:#fff8e6;border:2px solid #e8a317;text-align:center;font-family:system-ui;color:#3a2f2a;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+  <div style="font-size:11px;letter-spacing:0.6px;font-weight:600;opacity:.7">⚓ LIVE • Афонский залив 40.25N 24.3E • Open-Meteo ECMWF</div>
+  <div style="margin:8px 0;font-size:17px;font-weight:700;line-height:1.3">
+    <span id="afon-wind">Загрузка ветра...</span> • <span id="afon-bft"></span>
+  </div>
+  <div>
+    <span id="afon-badge" style="display:inline-block;padding:5px 14px;border-radius:20px;background:#999;color:#fff;font-size:13px;font-weight:700">Проверка...</span>
+  </div>
+  <div style="margin-top:6px;font-size:12px;opacity:.7">Направление <span id="afon-dir">-</span>° • Обновление каждые 10 мин</div>
 </div>
-<script>(function(){async function loadStorm(){try{var r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=40.25&longitude=24.3&current=wind_speed_10m,wind_gusts_10m,wind_direction_10m&wind_speed_unit=ms&timezone=Europe%2FAthens');var j=await r.json();var w=j.current.wind_speed_10m;var gust=j.current.wind_gusts_10m;var bft=w<=0.2?0:w<=1.5?1:w<=3.3?2:w<=5.4?3:w<=7.9?4:w<=10.7?5:w<=13.8?6:w<=17.1?7:w<=20.7?8:w<=24.4?9:w<=28.4?10:w<=32.6?11:12;document.getElementById('afon-wind').textContent=w.toFixed(1)+' м/с ('+(w*1.94384).toFixed(0)+' уз) • порывы '+gust.toFixed(1)+' м/с';document.getElementById('afon-bft').textContent=bft+' Bft';var b=document.getElementById('afon-badge');if(bft<=3){b.textContent='✓ Море спокойно — паромы идут';b.style.background='#27ae60';}else if(bft<=5){b.textContent='⚠ Качает — '+bft+' Bft';b.style.background='#d4a017';}else if(bft==7){b.textContent='⚠ Ограничение порта';b.style.background='#e67e22';}else{b.textContent='⛔ ШТОРМ — Отмена паромов';b.style.background='#c0392b';}}catch(e){}}loadStorm();setInterval(loadStorm,600000);})();</script>
+
+<script>
+(function(){
+  async function loadStorm(){
+    try{
+      var r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=40.25&longitude=24.3&current=wind_speed_10m,wind_gusts_10m,wind_direction_10m&wind_speed_unit=ms&timezone=Europe%2FAthens');
+      var j = await r.json();
+      var w = j.current.wind_speed_10m;
+      var gust = j.current.wind_gusts_10m;
+      var dir = j.current.wind_direction_10m;
+      var bft = w<=0.2?0:w<=1.5?1:w<=3.3?2:w<=5.4?3:w<=7.9?4:w<=10.7?5:w<=13.8?6:w<=17.1?7:w<=20.7?8:w<=24.4?9:w<=28.4?10:w<=32.6?11:12;
+      document.getElementById('afon-wind').textContent = w.toFixed(1)+' м/с ('+(w*1.94384).toFixed(0)+' уз) • порывы '+gust.toFixed(1)+' м/с';
+      document.getElementById('afon-bft').textContent = bft+' Bft';
+      document.getElementById('afon-dir').textContent = Math.round(dir);
+      var badge = document.getElementById('afon-badge');
+      if(bft<=3){badge.textContent='✓ Море спокойно — паромы Дафни идут';badge.style.background='#27ae60';}
+      else if(bft<=5){badge.textContent='⚠ Качает — '+bft+' Bft';badge.style.background='#d4a017';}
+      else if(bft==6){badge.textContent='⚠ Сильный бриз — каики не выходят';badge.style.background='#d35400';}
+      else if(bft==7){badge.textContent='⚠ Ограничение порта Урануполи';badge.style.background='#e67e22';}
+      else{badge.textContent='⛔ ШТОРМ — Отмена паромов';badge.style.background='#c0392b';}
+    }catch(e){
+      document.getElementById('afon-wind').textContent='Прогноз временно недоступен';
+    }
+  }
+  loadStorm();
+  setInterval(loadStorm,600000);
+})();
+</script>
+<!-- /STORM WIDGET -->
 <section id="reviews" class="max-w-6xl mx-auto px-4" style="margin:50px auto; padding:30px 20px; background:#fdfbf7; border:1px solid #e8dcc8; border-radius:16px;">
 <h2 style="text-align:center; font-size:28px;">Отзывы паломников с 2006 года</h2>
 <p style="text-align:center; color:#666;">В греческом туризме с 1995, на Афоне с 1996. Гражданин Греции. 3 реальных отзыва с проверкой.</p>
