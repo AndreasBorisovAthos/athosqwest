@@ -854,11 +854,20 @@ loadReviews();
 </script>
 </section>
 <!-- КОНЕЦ НОВОГО БЛОКА -->
+<!-- STORM WIDGET METAR REAL 29.11.2026 -->
+<div id="afon-storm-mini" style="max-width:800px;margin:20px auto;padding:12px 16px;border-radius:12px;background:#fdf8f0;border:1px solid #e8ddd0;text-align:center;font-family:system-ui;color:#3a2f2a;">
+  <div style="font-size:11px;opacity:.6">LIVE METAR LGLM / GR-0077 • Афонский залив 40.1587N 24.2825E</div>
+  <div style="margin:6px 0;font-size:15px;font-weight:600"><span id="afon-wind">Загрузка...</span> • <span id="afon-bft"></span> <span id="afon-badge" style="margin-left:8px;padding:3px 10px;border-radius:20px;background:#c0392b;color:#fff;font-size:12px">Проверка...</span></div>
+  <div id="afon-raw" style="font-size:11px;opacity:.5"></div>
+</div>
+<script>async function realStorm(){try{const r=await fetch('https://aviationweather.gov/api/data/metar?ids=LGLM&format=json');const j=await r.json();const raw=j[0].rawOb||j[0].raw||'';const m=raw.match(/(\d{3})(\d{2,3})G?(\d{2,3})?KT/);if(!m)throw 0;const wind=parseInt(m[2]),gust=m[3]?parseInt(m[3]):wind;const bft=wind<=1?0:wind<=3?1:wind<=6?2:wind<=10?3:wind<=16?4:wind<=21?5:wind<=27?6:wind<=33?7:wind<=40?8:wind<=47?9:wind<=55?10:wind<=63?11:12;document.getElementById('afon-wind').textContent=`${wind}kt (${(wind*0.514).toFixed(1)} м/с) • порывы ${gust}kt`;document.getElementById('afon-bft').textContent=bft+' Bft';document.getElementById('afon-raw').textContent=raw;const b=document.getElementById('afon-badge');if(bft<=3){b.textContent='✓ Паромы идут';b.style.background='#27ae60';}else if(bft<=6){b.textContent='⚠ Качает';b.style.background='#d4a017';}else if(bft==7){b.textContent='⚠ Ограничение порта';b.style.background='#d35400';}else{b.textContent='⛔ Отмена паромов — METAR LIVE';b.style.background='#c0392b';}}catch(e){}}realStorm();setInterval(realStorm,600000);</script>
+<!-- /STORM WIDGET -->
+                
 <script>
 
                
 <!-- SEO-БЛОК ДЛЯ GOOGLE - СТАТИЧНЫЕ ОТЗЫВЫ (видны и людям и Google) -->
-<section id="reviews-seo" style="max-width:1100px; margin:0 auto; padding:20px 24px 60px;" itemscope itemtype="https://schema.org/ItemList">
+<section id="reviews-seo" style="max-width:800px; margin:0 auto; padding:20px 24px 60px;" itemscope itemtype="https://schema.org/ItemList">
   <div style="text-align:center; margin-bottom:24px;">
     <span style="font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:#C9B896;">Проверенные отзывы • Athos Guide</span>
   </div>
