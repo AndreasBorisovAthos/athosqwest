@@ -740,14 +740,17 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       document.getElementById('afon-bft').textContent = bft+' Bft';
       document.getElementById('afon-dir').textContent = Math.round(dir);
       var badge = document.getElementById('afon-badge');
-      if(bft<=3){badge.textContent='✓ Море спокойно — паромы Дафни идут';badge.style.background='#27ae60';}
-      else if(bft<=5){badge.textContent='⚠ Качает — '+bft+' Bft';badge.style.background='#d4a017';}
-      else if(bft==6){badge.textContent='⚠ Сильный бриз — каики не выходят';badge.style.background='#d35400';}
-      else if(bft==7){badge.textContent='⚠ Ограничение порта Урануполи';badge.style.background='#e67e22';}
-      else{badge.textContent='⛔ ШТОРМ — Отмена паромов';badge.style.background='#c0392b';}
-    }catch(e){
-      document.getElementById('afon-wind').textContent='Прогноз временно недоступен';
-    }
+      if(bft>=5){
+        badge.textContent='⛔ Море закрыто — отмена паромов • '+bft+' Bft';
+        badge.style.background='#c0392b';
+      }else if(bft==4){
+        badge.textContent='⚠ Ограничение порта • '+bft+' Bft';
+        badge.style.background='#e67e22';
+      }else{
+        badge.textContent='✓ Море спокойно — паромы идут • '+bft+' Bft';
+        badge.style.background='#27ae60';
+      }
+    }catch(e){}
   }
   loadStorm();
   setInterval(loadStorm,600000);
