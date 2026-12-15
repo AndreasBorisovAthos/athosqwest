@@ -964,7 +964,7 @@ fetch("https://script.google.com/macros/s/AKfycbxukMOn3NKMoxxk8mAl94Kt0uo1hJny-e
     scripts.forEach(s => {
       try {
         let json = JSON.parse(s.textContent);
-        if(json["@type"] === "Product" && json.aggregateRating){
+        if(json["@type"] === "Service" && json.aggregateRating){
           json.aggregateRating.reviewCount = data.count.toString();
           s.textContent = JSON.stringify(json);
         }
