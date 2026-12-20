@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогноз моря на Афоне на 10 дней — LIVE, закрытое море | Андреас Борисов</title>
+<meta name="description" content="LIVE прогноз моря у Афона на 10 дней: ветер, порывы, волны и риск закрытого моря (απαγορευτικό απόπλου) для паромов Урануполи — Дафни. Обновление каждые 10 минут.">
+<link rel="canonical" href="https://athos-guide.com/prognoz-morya-afon/">
+<meta property="og:title" content="Прогноз моря на Афоне на 10 дней — LIVE">
+<meta property="og:description" content="Ветер, порывы, волны и риск закрытого моря для паромов на Святую Гору.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://athos-guide.com/prognoz-morya-afon/">
+<meta property="og:image" content="https://athos-guide.com/athos-boat.jpg">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Прогноз моря на Афоне на 10 дней", "description": "LIVE прогноз ветра, порывов, волн и риска закрытого моря для паромов Урануполи — Дафни.", "url": "https://athos-guide.com/prognoz-morya-afon/", "inLanguage": "ru", "author": {"@type": "Person", "name": "Андреас Борисов", "url": "https://athos-guide.com/"}}
+</script>
+<style>
+body{margin:0;font-family:Georgia,serif;color:#222;background:#fbf7ee}
+nav{background:#fff;padding:14px 18px;font-family:sans-serif;font-size:15px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+nav a{color:#7a4a00;margin-right:16px;text-decoration:none}
+.hero{background:linear-gradient(rgba(20,30,50,.45),rgba(20,30,50,.45)),url('https://athos-guide.com/athos-boat.jpg') center/cover;color:#fff;text-align:center;padding:70px 18px}
+.hero h1{font-size:38px;margin:0 0 12px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.hero p{font-size:18px;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.live{max-width:1000px;margin:-28px auto 0;background:#10233f;color:#fff;border-radius:16px;padding:20px 22px;font-family:sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);position:relative}
+.live .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff3b30;margin-right:8px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
+.live b{font-size:18px}
+.live .now{font-size:26px;margin-top:10px}
+main{max-width:1000px;margin:0 auto;padding:28px 16px;line-height:1.65}
+.days{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+.card{min-width:132px;border:1px solid #e3d9c4;border-radius:14px;padding:14px;text-align:center;font-family:sans-serif;font-size:15px;background:#fff}
+.ok{background:#e7f6e7}.warn{background:#fff3cd}.bad{background:#f8d7da}
+.card .d{font-weight:bold;margin-bottom:6px}
+.card .risk{font-weight:bold;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-family:sans-serif;font-size:15px;margin:20px 0;background:#fff}
+th,td{border:1px solid #e3d9c4;padding:9px 7px;text-align:center}
+th{background:#f4ead8}
+.cta{display:inline-block;background:#25D366;color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-family:sans-serif;font-weight:bold}
+.small{font-size:14px;color:#555}
+footer{max-width:1000px;margin:30px auto 0;padding:20px 16px 40px;border-top:1px solid #e3d9c4;font-size:15px}
+footer a{color:#7a4a00}
+</style>
+</head>
+<body>
+<nav>
+<a href="https://athos-guide.com/">Главная</a>
+<a href="https://athos-guide.com/poezdka-na-afon/">Поездка на Афон</a>
+<a href="https://athos-guide.com/diamonitirion/">Диамонитирион</a>
+<a href="https://athos-guide.com/programma/">Программа</a>
+</nav>
+<header class="hero">
+<h1>Прогноз моря на Афоне на 10 дней</h1>
+<p>Закрытое море, ветер и волны для паромов Урануполи — Дафни</p>
+</header>
+<section class="live">
+<div><span class="dot"></span><b>LIVE • Афонский залив 40.25N 24.3E • Open-Meteo ECMWF</b></div>
+<div class="now" id="now">Загрузка ветра…</div>
+<div id="now2">Проверка…</div>
+<div class="small" style="color:#cfe0f5">Обновление каждые 10 мин</div>
+</section>
+<main>
+<h2>Прогноз на 10 дней</h2>
+<div class="days" id="days"><p>Загружаю прогноз…</p></div>
+<div id="table"></div>
+<p>Закрытое море на Святой Горе — по-гречески <strong>απαγορευτικό απόπλου</strong>, запрет отплытия. Его объявляет портовая служба утром по фактическому ветру, обычно при ветре от 7–8 баллов Бофорта. Зелёный день — море открыто, жёлтый — возможны задержки малых корабликов, красный — высокий риск, что паромы Урануполи — Дафни не выйдут.</p>
+<p class="small">Баллы Бофорта на этой странице считаются по среднему ветру, а не по порывам. Оценка риска: жёлтый день — средний ветер от 29 км/ч, порывы от 60 км/ч или волна от 1 м; красный — средний ветер от 50 км/ч (7 баллов Бофорта) или волна от 2 м. Это прогноз, а не официальное решение порта: перед выездом в Урануполи проверяйте утреннее сообщение портовой службы.</p>
+<p>Собираетесь на Святую Гору и боитесь попасть в закрытое море? Напишите даты — подскажу, в какой день лучше заходить на Афон и где ночевать, если паром отменят.</p>
+<p><a class="cta" href="https://wa.me/306944476923">Написать в WhatsApp: +30 694 447 6923</a></p>
+</main>
+<footer>
+<p>Андреас Борисов, гид по Святой Горе Афон с 1995 года. <a href="https://athos-guide.com/">athos-guide.com</a></p>
+<p><a href="https://athos-guide.com/poezdka-na-afon/">Поездка на Афон</a> · <a href="https://athos-guide.com/soprovozhdenie-na-afone/">Сопровождение на Афоне</a> · <a href="https://athos-guide.com/palomnichestvo-na-afon/">Паломничество на Афон</a> · <a href="https://athos-guide.com/afon-dlya-zhenshchin/">Афон для женщин</a> · <a href="https://athos-guide.com/monastyri-afona/">Монастыри Афона</a> · <a href="https://athos-guide.com/svyataya-gora-afon/">Святая Гора Афон</a> · <a href="https://athos-guide.com/diamonitirion/">Виза на Афон (диамонитирион)</a></p>
+</footer>
+<script>
+var dirs=["С","ССВ","СВ","ВСВ","В","ВЮВ","ЮВ","ЮЮВ","Ю","ЮЮЗ","ЮЗ","ЗЮЗ","З","ЗСЗ","СЗ","ССЗ"];
+function dir(d){return d==null?"—":dirs[Math.round(d/22.5)%16]}
+function beaufort(kmh){var t=[1,6,12,20,29,39,50,62,75,89,103,118],b=0;t.forEach(function(v,i){if(kmh>=v)b=i+1});return b}
+function load(){
+  Promise.all([
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=40.25&longitude=24.3&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant&timezone=Europe%2FAthens&forecast_days=10&models=ecmwf_ifs025").then(function(r){return r.json()}),
+    fetch("https://marine-api.open-meteo.com/v1/marine?latitude=40.25&longitude=24.3&daily=wave_height_max&timezone=Europe%2FAthens&forecast_days=10").then(function(r){return r.json()}).catch(function(){return null})
+  ]).then(function(res){
+    var w=res[0],m=res[1],c=w.current;
+    document.getElementById("now").textContent="Ветер сейчас: "+Math.round(c.wind_speed_10m)+" км/ч ("+beaufort(c.wind_speed_10m)+" баллов Бофорта), порывы "+Math.round(c.wind_gusts_10m)+" км/ч, "+Math.round(c.temperature_2m)+"°C";
+    document.getElementById("now2").textContent="Направление "+dir(c.wind_direction_10m)+" ("+Math.round(c.wind_direction_10m)+"°) • "+(c.wind_speed_10m>=50?"высокий риск закрытого моря":c.wind_speed_10m>=29||c.wind_gusts_10m>=60?"возможны задержки малых судов":"море открыто");
+    var d=w.daily,cards="",rows="";
+    for(var i=0;i<d.time.length;i++){
+      var date=new Date(d.time[i]+"T12:00:00").toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"short"});
+      var gust=Math.round(d.wind_gusts_10m_max[i]);
+      var wind=d.wind_speed_10m_max[i];
+      var waveVal=m&&m.daily.wave_height_max[i]!=null?m.daily.wave_height_max[i]:null;
+      var cls=wind>=50||waveVal>=2?"bad":wind>=29||gust>=60||waveVal>=1?"warn":"ok";
+      var label=cls==="bad"?"море могут закрыть":cls==="warn"?"возможны задержки":"море открыто";
+      var wave=waveVal!=null?waveVal.toFixed(1)+" м":"—";
+      cards+='<div class="card '+cls+'"><div class="d">'+date+'</div><div>'+Math.round(d.temperature_2m_min[i])+"…"+Math.round(d.temperature_2m_max[i])+'°C</div><div>дождь '+d.precipitation_probability_max[i]+'%</div><div>ветер '+Math.round(wind)+' км/ч '+dir(d.wind_direction_10m_dominant[i])+'</div><div>'+beaufort(wind)+' баллов Бофорта</div><div>порывы '+gust+' км/ч</div><div>волна '+wave+'</div><div class="risk">'+label+'</div></div>';
+      rows+='<tr class="'+cls+'"><td>'+date+'</td><td>'+Math.round(d.temperature_2m_min[i])+"…"+Math.round(d.temperature_2m_max[i])+'°C</td><td>'+d.precipitation_probability_max[i]+'%</td><td>'+Math.round(wind)+' км/ч '+dir(d.wind_direction_10m_dominant[i])+' ('+beaufort(wind)+' Бф)</td><td>'+gust+' км/ч</td><td>'+wave+'</td><td>'+label+'</td></tr>';
+    }
+    document.getElementById("days").innerHTML=cards;
+    document.getElementById("table").innerHTML="<table><tr><th>День</th><th>Температура</th><th>Дождь</th><th>Ветер</th><th>Порывы</th><th>Волна</th><th>Риск закрытого моря</th></tr>"+rows+"</table>";
+  }).catch(function(){
+    document.getElementById("now").textContent="Прогноз временно не загрузился";
+    document.getElementById("days").innerHTML="<p>Прогноз временно не загрузился. Напишите в WhatsApp — подскажу по морю на ваши даты.</p>";
+  });
+}
+load();
+setInterval(load,10*60*1000);
+</script>
+</body>
+</html>
