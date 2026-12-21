@@ -734,7 +734,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     if(bft>=5||gust>=17){
         badge.textContent='⛔ Море закрыто — отмена паромов • '+bft+' Bft';
         badge.style.background='#c0392b';
-      }else if(bft==4){
+     }else if(bft>=4||gust>=13){
         badge.textContent='⚠ Ограничение порта • '+bft+' Bft';
         badge.style.background='#e67e22';
       }else{
