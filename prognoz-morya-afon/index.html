@@ -89,7 +89,7 @@ function load(){
       var gust=Math.round(d.wind_gusts_10m_max[i]);
       var wind=d.wind_speed_10m_max[i];
       var waveVal=m&&m.daily.wave_height_max[i]!=null?m.daily.wave_height_max[i]:null;
-      var cls=wind>=50||waveVal>=2?"bad":wind>=29||gust>=60||waveVal>=1?"warn":"ok";
+      var cls=wind>=29||gust>=60||waveVal>=1.5?"bad":wind>=20||gust>=45||waveVal>=1?"warn":"ok";
       var label=cls==="bad"?"море могут закрыть":cls==="warn"?"возможны задержки":"море открыто";
       var wave=waveVal!=null?waveVal.toFixed(1)+" м":"—";
       cards+='<div class="card '+cls+'"><div class="d">'+date+'</div><div>'+Math.round(d.temperature_2m_min[i])+"…"+Math.round(d.temperature_2m_max[i])+'°C</div><div>дождь '+d.precipitation_probability_max[i]+'%</div><div>ветер '+Math.round(wind)+' км/ч '+dir(d.wind_direction_10m_dominant[i])+'</div><div>'+beaufort(wind)+' баллов Бофорта</div><div>порывы '+gust+' км/ч</div><div>волна '+wave+'</div><div class="risk">'+label+'</div></div>';
